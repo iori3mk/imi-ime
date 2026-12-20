@@ -19,7 +19,9 @@ concurrency:
 
 jobs:
   test:
-    runs-on: windows-2025
+    # Visual Studio 2022 のマシンを使う。windows-2025 の Visual Studio 2026 は Clang 22 以上が必要で、
+    # src/build_tools/update_deps.py が取得する Clang 20 ではコンパイルできない
+    runs-on: windows-2022
     timeout-minutes: 150
 
     steps:
@@ -68,7 +70,7 @@ jobs:
           if-no-files-found: ignore
 
   build:
-    runs-on: windows-2025
+    runs-on: windows-2022
     timeout-minutes: 180
 
     steps:
@@ -97,7 +99,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: src/third_party/qt
-          key: qt-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('src/build_tools/build_qt.py', 'src/build_tools/update_deps.py') }}
+          key: qt-vs2022-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('src/build_tools/build_qt.py', 'src/build_tools/update_deps.py') }}
 
       - name: Build Qt
         if: steps.qt.outputs.cache-hit != 'true'
