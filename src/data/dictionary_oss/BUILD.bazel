@@ -75,6 +75,8 @@ filegroup(
         "dictionary10.txt",
         # IMi：古い言い方の動詞の形（燃ゆる・流るる など。imi-dev の phase0/corpus/kogo_add.py が作る。CC BY-SA）
         "dictionary11.txt",
+        # IMi：よく見られている名前（人・作品・サービスなど。imi-dev の phase0/corpus/trend_add.py が作る。CC BY-SA）
+        "dictionary12.txt",
         "//dictionary:zip_code_data",
     ],
     visibility = ["//visibility:private"],

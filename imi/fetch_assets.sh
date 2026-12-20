@@ -7,7 +7,7 @@
 # 作り方は開発用リポジトリ（imi-dev）の phase0/README.md と 引継ぎ/引継ぎ書.md。
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-TAG="${1:-assets-2026.10.08}"
+TAG="${1:-assets-2026.12.21}"
 mkdir -p "$ROOT/imi/assets"
 # Git Bash では gh（Windows のプログラム）に Windows の形のパスを渡す。
 # MSYS_NO_PATHCONV=1（build_msi_win.sh が設定する）だと /d/a/... のまま渡り、別の場所に保存される
